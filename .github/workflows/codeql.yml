@@ -1,5 +1,4 @@
 name: "CodeQL SAST - Python"
-
 on:
   push:
     branches: ["main"]
@@ -8,7 +7,6 @@ on:
   schedule:
     - cron: "0 6 * * 1" # Ejecución semanal (lunes a las 06:00 UTC)
   workflow_dispatch:    # Permite ejecutarlo manualmente desde la pestaña Actions
-
 jobs:
   analyze:
     name: Analyze (Python)
@@ -17,7 +15,6 @@ jobs:
       security-events: write
       actions: read
       contents: read
-
     steps:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
@@ -27,8 +24,6 @@ jobs:
         with:
           languages: python
           queries: +security-extended
-
-      # Python es un lenguaje interpretado; no requiere el paso de autobuild
       - name: Ejecutar análisis de CodeQL
         uses: github/codeql-action/analyze@v4
         with:
