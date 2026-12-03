@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: "0 6 * * 1" # Ejecución semanal (lunes a las 06:00 UTC)
   workflow_dispatch:    # Permite ejecutarlo manualmente desde la pestaña Actions
+#Identificación y disparadores
 
 jobs:
   analyze:
@@ -17,19 +18,24 @@ jobs:
       security-events: write
       actions: read
       contents: read
+#Entorno de ejecución y permisos
 
     steps:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
+#Descargar tu código^
+#Pasos del escaneo
 
       - name: Inicializar CodeQL
         uses: github/codeql-action/init@v4
         with:
           languages: python
           queries: +security-extended
+#Preparar el motor CodeQL
 
       # Python es un lenguaje interpretado; no requiere el paso de autobuild
       - name: Ejecutar análisis de CodeQL
         uses: github/codeql-action/analyze@v4
         with:
           category: "/language:python"
+#Analizar y subir resultados
